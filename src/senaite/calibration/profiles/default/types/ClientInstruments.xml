@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<object name="ClientInstruments" meta_type="Dexterity FTI"
+    xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+    i18n:domain="senaite.calibration">
+  <property name="title" i18n:translate="">Client Instruments</property>
+  <property name="description" i18n:translate="">
+    Container for Client Instrument records.
+  </property>
+  <property name="icon_expr">string:${portal_url}/senaite_theme/icon/instruments</property>
+  <property name="factory">ClientInstruments</property>
+  <property name="add_view_expr">string:${folder_url}/++add++ClientInstruments</property>
+  <property name="link_target"></property>
+  <property name="immediate_view">listing_view</property>
+  <property name="global_allow">False</property>
+  <property name="filter_content_types">True</property>
+  <property name="allowed_content_types">
+    <element value="ClientInstrument" />
+  </property>
+  <property name="allow_discussion">False</property>
+  <property name="default_view">listing_view</property>
+  <property name="view_methods">
+    <element value="listing_view" />
+  </property>
+  <property name="default_view_fallback">False</property>
+  <property name="add_permission">senaite.calibration.AddClientInstruments</property>
+  <property name="klass">senaite.calibration.content.clientinstruments.ClientInstruments</property>
+  <property name="schema">senaite.calibration.content.clientinstruments.IClientInstrumentsSchema</property>
+  <property name="behaviors">
+    <element value="plone.app.dexterity.behaviors.metadata.IDublinCore" />
+  </property>
+</object>

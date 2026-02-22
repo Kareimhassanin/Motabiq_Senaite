@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<browser:layer
+    xmlns:browser="http://namespaces.zope.org/browser"
+    name="senaite.calibration"
+    interface="senaite.calibration.interfaces.ISenaiteCalibrationLayer"
+    type="z3c.jbot.interfaces.IJBotLayer"
+    />

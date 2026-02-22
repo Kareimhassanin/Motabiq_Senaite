@@ -1,0 +1,36 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:five="http://namespaces.zope.org/five"
+    xmlns:i18n="http://namespaces.zope.org/i18n"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="senaite.calibration">
+
+  <!-- Package registration -->
+  <five:registerPackage
+      package="."
+      initialize=".initialize"
+      />
+
+  <!-- Sub-package configurations -->
+  <include package=".content" />
+  <include package=".browser" />
+  <include package=".subscribers" />
+  <include package=".vocabularies" />
+
+  <!-- GenericSetup profile -->
+  <genericsetup:registerProfile
+      name="default"
+      title="SENAITE CALIBRATION (Motabiq 360)"
+      description="ISO 17025 Calibration Management with Motabiq 360 branding"
+      directory="profiles/default"
+      for="Products.CMFPlone.interfaces.IPloneSiteRoot"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      />
+
+  <!-- Browser layer for the ISenaiteCalibrationLayer -->
+  <adapter
+      factory="plone.browserlayer.utils.LayerLookup"
+      name="senaite.calibration"
+      />
+
+</configure>

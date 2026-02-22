@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+<dc-workflow
+    workflow_id="client_instrument_workflow"
+    title="Client Instrument Workflow"
+    description="Tracks calibration status of client instruments"
+    state_variable="review_state"
+    initial_state="active">
+
+  <state state_id="active" title="Active – In Service">
+    <description>Instrument is currently within its calibration interval.</description>
+    <exit-transition transition_id="flag_due" />
+    <permission-map name="View" acquired="True" />
+    <permission-map name="Modify portal content" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>LabClerk</permission-role>
+    </permission-map>
+  </state>
+
+  <state state_id="calibration_due" title="Calibration Due">
+    <description>Instrument's calibration interval has been reached. Action required.</description>
+    <exit-transition transition_id="send_for_calibration" />
+    <exit-transition transition_id="extend_interval" />
+    <permission-map name="View" acquired="True" />
+    <permission-map name="Modify portal content" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>LabClerk</permission-role>
+    </permission-map>
+  </state>
+
+  <state state_id="in_calibration" title="In Calibration">
+    <description>Instrument has been received by the lab and is being calibrated.</description>
+    <exit-transition transition_id="complete_calibration" />
+    <permission-map name="View" acquired="True" />
+    <permission-map name="Modify portal content" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>Analyst</permission-role>
+    </permission-map>
+  </state>
+
+  <state state_id="calibrated" title="Calibrated – Certificate Issued">
+    <description>Calibrated and certificate issued. Returned to client.</description>
+    <exit-transition transition_id="return_to_active" />
+    <permission-map name="View" acquired="True" />
+    <permission-map name="Modify portal content" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+    </permission-map>
+  </state>
+
+  <state state_id="overdue" title="Overdue – Not Calibrated">
+    <description>Calibration is overdue and no order has been raised.</description>
+    <exit-transition transition_id="send_for_calibration" />
+    <permission-map name="View" acquired="True" />
+    <permission-map name="Modify portal content" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>LabClerk</permission-role>
+    </permission-map>
+  </state>
+
+  <state state_id="retired" title="Retired">
+    <description>Instrument is no longer in service.</description>
+    <permission-map name="View" acquired="True" />
+    <permission-map name="Modify portal content" acquired="False">
+      <permission-role>Manager</permission-role>
+    </permission-map>
+  </state>
+
+  <!-- Transitions -->
+  <transition transition_id="flag_due"
+      title="Flag as Calibration Due"
+      new_state="calibration_due"
+      trigger="AUTOMATIC"
+      before_script=""
+      after_script="">
+    <description>Automatically triggered when next_calibration_due date is reached.</description>
+    <guard>
+      <guard-role>Manager</guard-role>
+      <guard-role>LabManager</guard-role>
+    </guard>
+  </transition>
+
+  <transition transition_id="send_for_calibration"
+      title="Send for Calibration"
+      new_state="in_calibration"
+      trigger="USER"
+      before_script=""
+      after_script="">
+    <description>Instrument received in lab; calibration started.</description>
+    <action url="${content_url}/content_status_modify?workflow_action=send_for_calibration"
+        category="workflow"
+        icon="">Send for Calibration</action>
+    <guard>
+      <guard-role>Manager</guard-role>
+      <guard-role>LabManager</guard-role>
+      <guard-role>LabClerk</guard-role>
+    </guard>
+  </transition>
+
+  <transition transition_id="complete_calibration"
+      title="Complete Calibration"
+      new_state="calibrated"
+      trigger="USER"
+      before_script=""
+      after_script="">
+    <description>Certificate issued; mark instrument as calibrated.</description>
+    <action url="${content_url}/content_status_modify?workflow_action=complete_calibration"
+        category="workflow"
+        icon="">Complete Calibration</action>
+    <guard>
+      <guard-role>Manager</guard-role>
+      <guard-role>LabManager</guard-role>
+    </guard>
+  </transition>
+
+  <transition transition_id="return_to_active"
+      title="Return to Active Service"
+      new_state="active"
+      trigger="USER"
+      before_script=""
+      after_script="">
+    <description>Instrument returned to client and reset to active service.</description>
+    <action url="${content_url}/content_status_modify?workflow_action=return_to_active"
+        category="workflow"
+        icon="">Return to Active Service</action>
+    <guard>
+      <guard-role>Manager</guard-role>
+      <guard-role>LabManager</guard-role>
+    </guard>
+  </transition>
+
+  <transition transition_id="extend_interval"
+      title="Extend Calibration Interval"
+      new_state="active"
+      trigger="USER"
+      before_script=""
+      after_script="">
+    <description>Lab Manager extends calibration interval with documented justification.</description>
+    <action url="${content_url}/content_status_modify?workflow_action=extend_interval"
+        category="workflow"
+        icon="">Extend Interval (with justification)</action>
+    <guard>
+      <guard-role>Manager</guard-role>
+      <guard-role>LabManager</guard-role>
+    </guard>
+  </transition>
+
+  <transition transition_id="retire"
+      title="Retire Instrument"
+      new_state="retired"
+      trigger="USER"
+      before_script=""
+      after_script="">
+    <action url="${content_url}/content_status_modify?workflow_action=retire"
+        category="workflow"
+        icon="">Retire Instrument</action>
+    <guard>
+      <guard-role>Manager</guard-role>
+      <guard-role>LabManager</guard-role>
+    </guard>
+  </transition>
+
+</dc-workflow>

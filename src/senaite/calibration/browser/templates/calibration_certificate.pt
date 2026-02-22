@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      i18n:domain="senaite.calibration">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <title tal:content="context/title_or_id">Certificate</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; margin: 20px; }
+    .cert-header { text-align: center; border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px; }
+    .cert-header h1 { font-size: 18pt; margin: 0; }
+    .cert-header h2 { font-size: 13pt; margin: 4px 0 0 0; color: #555; }
+    .cert-number { font-size: 12pt; font-weight: bold; }
+    .section { margin: 12px 0; }
+    .section h3 { font-size: 11pt; border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-bottom: 6px; }
+    table { border-collapse: collapse; width: 100%; font-size: 9pt; }
+    th { background: #eee; border: 1px solid #ccc; padding: 4px 8px; text-align: left; }
+    td { border: 1px solid #ccc; padding: 4px 8px; }
+    .result-pass { color: #006400; font-weight: bold; }
+    .result-fail { color: #cc0000; font-weight: bold; }
+    .overall { font-size: 13pt; font-weight: bold; border: 2px solid #333; padding: 6px 12px; display: inline-block; margin: 8px 0; }
+    .statements { background: #f9f9f9; border-left: 3px solid #aaa; padding: 8px 12px; font-size: 9pt; }
+    .signatures { display: flex; justify-content: space-between; margin-top: 30px; }
+    .sig-block { width: 45%; border-top: 1px solid #333; padding-top: 4px; font-size: 9pt; }
+    @media print { body { margin: 10mm; } }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="cert-header">
+    <h2 tal:content="context/laboratory_name | string:Laboratory Name">Laboratory Name</h2>
+    <h1>CALIBRATION CERTIFICATE</h1>
+    <div class="cert-number">
+      Certificate No.: <span tal:content="context/certificate_number | string:—">—</span>
+    </div>
+    <div tal:condition="context/accreditation_number | nothing">
+      Accreditation: <span tal:content="context/accreditation_body | string:"></span>
+      &nbsp; No. <span tal:content="context/accreditation_number"></span>
+      &nbsp; Scope: <span tal:content="context/scope_reference | string:"></span>
+    </div>
+  </div>
+
+  <!-- Client & Instrument -->
+  <div class="section">
+    <h3>Client &amp; Instrument</h3>
+    <table>
+      <tr>
+        <th style="width:30%">Client</th>
+        <td tal:content="context/client_name | string:—"></td>
+        <th style="width:20%">Date of Issue</th>
+        <td tal:content="python:view.format_date(context.issue_date)"></td>
+      </tr>
+      <tr>
+        <th>Instrument</th>
+        <td tal:content="context/instrument_description | string:—"></td>
+        <th>Valid Until</th>
+        <td tal:content="python:view.format_date(context.valid_until)"></td>
+      </tr>
+      <tr>
+        <th>Make / Model</th>
+        <td>
+          <span tal:content="context/instrument_make | string:"></span>
+          &nbsp;/&nbsp;
+          <span tal:content="context/instrument_model | string:"></span>
+        </td>
+        <th>Order Ref.</th>
+        <td tal:content="context/calibration_order_id | string:—"></td>
+      </tr>
+      <tr>
+        <th>Serial Number</th>
+        <td tal:content="context/instrument_serial | string:—"></td>
+        <th>Asset ID</th>
+        <td tal:content="context/instrument_asset_id | string:—"></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Calibration Details -->
+  <div class="section">
+    <h3>Calibration Details</h3>
+    <table>
+      <tr>
+        <th style="width:30%">Method / Procedure</th>
+        <td tal:content="context/calibration_method | string:—"></td>
+        <th style="width:25%">Reference Standards</th>
+        <td tal:content="context/reference_standard_summary | string:—"></td>
+      </tr>
+      <tr>
+        <th>Environmental Conditions</th>
+        <td colspan="3" tal:content="context/environmental_conditions | string:—"></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Measurement Results -->
+  <div class="section">
+    <h3>Measurement Results</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Nominal</th>
+          <th>Unit</th>
+          <th>Reference Reading</th>
+          <th>UUT Reading</th>
+          <th>Error</th>
+          <th>Correction</th>
+          <th>Expanded Uncertainty U (k=<span tal:content="row/coverage_factor_k | string:2">2</span>)</th>
+          <th>MPE</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tal:rows tal:repeat="row python:view.get_result_rows()">
+          <tr>
+            <td tal:content="row/nominal_value | string:—"></td>
+            <td tal:content="row/unit | string:—"></td>
+            <td tal:content="row/reference_reading | string:—"></td>
+            <td tal:content="row/uut_reading | string:—"></td>
+            <td tal:content="row/error | string:—"></td>
+            <td tal:content="row/correction | string:—"></td>
+            <td tal:content="row/u_expanded | string:—"></td>
+            <td tal:content="row/max_permissible_error | string:—"></td>
+            <td>
+              <span tal:condition="python: getattr(row,'pass_fail','') == 'Pass'"
+                    class="result-pass">PASS</span>
+              <span tal:condition="python: getattr(row,'pass_fail','') == 'Fail'"
+                    class="result-fail">FAIL</span>
+              <span tal:condition="python: getattr(row,'pass_fail','') not in ('Pass','Fail')"
+                    tal:content="row/pass_fail | string:—"></span>
+            </td>
+          </tr>
+        </tal:rows>
+        <tr tal:condition="not:python:view.get_result_rows()">
+          <td colspan="9" style="text-align:center;color:#999;">No measurement results available.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Overall Result -->
+  <div class="section">
+    <h3>Overall Result</h3>
+    <div class="overall" tal:content="context/overall_result | string:INFORMATION ONLY">INFORMATION ONLY</div>
+  </div>
+
+  <!-- Statements -->
+  <div class="section">
+    <h3>Uncertainty Statement</h3>
+    <div class="statements" tal:content="context/uncertainty_statement | string:"></div>
+  </div>
+
+  <div class="section">
+    <h3>Traceability</h3>
+    <div class="statements" tal:content="context/traceability_statement | string:"></div>
+  </div>
+
+  <div class="section">
+    <h3>Statement of Conformance</h3>
+    <div class="statements" tal:content="context/conformance_statement | string:"></div>
+  </div>
+
+  <!-- Authorisation / Signatures -->
+  <div class="signatures">
+    <div class="sig-block">
+      <strong>Performed by:</strong>
+      <span tal:content="context/technician_name | string:___________________"></span>
+      <br/>
+      <strong>Reviewed by:</strong>
+      <span tal:content="context/reviewer_name | string:___________________"></span>
+    </div>
+    <div class="sig-block">
+      <strong>Authorised Signatory:</strong>
+      <span tal:content="context/authorised_signatory | string:___________________"></span>
+      <br/>
+      <em tal:content="context/signatory_title | string:"></em>
+    </div>
+  </div>
+
+</body>
+</html>

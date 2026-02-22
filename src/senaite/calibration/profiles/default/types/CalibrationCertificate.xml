@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<object name="CalibrationCertificate" meta_type="Dexterity FTI"
+    xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+    i18n:domain="senaite.calibration">
+  <property name="title" i18n:translate="">Calibration Certificate</property>
+  <property name="description" i18n:translate="">
+    An issued ISO/IEC 17025 calibration certificate.
+  </property>
+  <property name="icon_expr">string:${portal_url}/senaite_theme/icon/report</property>
+  <property name="factory">CalibrationCertificate</property>
+  <property name="add_view_expr">string:${folder_url}/++add++CalibrationCertificate</property>
+  <property name="immediate_view">view</property>
+  <property name="global_allow">False</property>
+  <property name="filter_content_types">True</property>
+  <property name="allowed_content_types" />
+  <property name="default_view">view</property>
+  <property name="view_methods">
+    <element value="view" />
+    <element value="certificate_view" />
+  </property>
+  <property name="add_permission">senaite.calibration.AddCalibrationCertificate</property>
+  <property name="klass">senaite.calibration.content.calibrationcertificate.CalibrationCertificate</property>
+  <property name="schema">senaite.calibration.content.calibrationcertificate.ICalibrationCertificateSchema</property>
+  <property name="behaviors">
+    <element value="plone.app.dexterity.behaviors.metadata.IDublinCore" />
+    <element value="plone.app.dexterity.behaviors.exclfromnav.IExcludeFromNavigation" />
+  </property>
+</object>

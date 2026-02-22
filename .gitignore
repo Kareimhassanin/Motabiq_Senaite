@@ -1,0 +1,40 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Buildout artifacts
+.installed.cfg
+parts/
+var/
+develop-eggs/
+.mr.developer.cfg
+*.egg-link
+*.egg-info/
+dist/
+build/
+
+# Plone/Zope
+*.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
+
+# Distribution
+dist/
+*.egg
+MANIFEST

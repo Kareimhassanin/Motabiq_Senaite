@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      i18n:domain="senaite.calibration">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calibration Settings</title>
+  <style>
+    body{font-family:Arial,sans-serif;font-size:10pt;margin:30px}
+    h1{font-size:16pt}
+    .section{border:1px solid #ddd;border-radius:6px;padding:18px;margin-bottom:18px}
+    .section h3{margin-top:0;font-size:11pt;color:#333;border-bottom:1px solid #eee;padding-bottom:6px}
+    .field-row{margin-bottom:12px}
+    label{display:block;font-weight:bold;margin-bottom:3px;font-size:9.5pt}
+    .hint{color:#777;font-size:8.5pt;margin-top:2px}
+    input[type=text],select,textarea{width:100%;padding:6px 8px;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;font-size:10pt}
+    textarea{height:70px;resize:vertical}
+    input[type=checkbox]{width:auto;margin-right:6px}
+    .checkbox-row{display:flex;align-items:center}
+    .btn{padding:8px 24px;border:none;border-radius:4px;cursor:pointer;font-size:10pt}
+    .btn-primary{background:#0066cc;color:#fff}
+    .mode-badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:9pt;font-weight:bold}
+    .mode-testing{background:#fff3cd;color:#856404}
+    .mode-calibration{background:#d1e7ff;color:#084298}
+    .mode-both{background:#d1f5d3;color:#0a3622}
+    .saved{background:#d1f5d3;border:1px solid #0a3622;border-radius:4px;padding:8px 14px;
+            color:#0a3622;margin-bottom:14px;display:none}
+  </style>
+</head>
+<body>
+  <h1>⚙ Motabiq 360 Senaite – Calibration Settings</h1>
+  <p class="hint">These settings control the laboratory operating mode, branding, email notifications and certificate defaults.</p>
+
+  <div class="saved" id="saved-msg">✔ Settings saved successfully.</div>
+
+  <form method="POST" tal:attributes="action request/URL">
+    <input type="hidden" name="_authenticator"
+           tal:attributes="value context/@@authenticator/token" />
+
+    <!-- Lab Mode -->
+    <div class="section">
+      <h3>🔬 Laboratory Mode</h3>
+      <div class="field-row">
+        <label for="lab_mode">Operating Mode</label>
+        <select name="lab_mode" id="lab_mode">
+          <option value="testing"
+                  tal:attributes="selected python:view.current_setting('lab_mode')=='testing'">
+            Testing Lab (analysis requests only)
+          </option>
+          <option value="calibration"
+                  tal:attributes="selected python:view.current_setting('lab_mode')=='calibration'">
+            Calibration Lab (calibration orders only)
+          </option>
+          <option value="both"
+                  tal:attributes="selected python:view.current_setting('lab_mode') in ('both', None, '')">
+            Both – Testing &amp; Calibration (default)
+          </option>
+        </select>
+        <p class="hint">
+          <strong>Testing Lab</strong> – hides all Calibration menus.<br/>
+          <strong>Calibration Lab</strong> – hides Analysis Request / Sample menus.<br/>
+          <strong>Both</strong> – all features visible. Suitable for combined labs.
+        </p>
+      </div>
+    </div>
+
+    <!-- Branding -->
+    <div class="section">
+      <h3>🏢 Organisation &amp; Branding</h3>
+      <div class="field-row">
+        <label for="lab_name">Laboratory Name</label>
+        <input type="text" name="lab_name" id="lab_name"
+               tal:attributes="value python:view.current_setting('lab_name') or 'Motabiq 360 Senaite'" />
+        <p class="hint">Displayed in the site header and on certificates.</p>
+      </div>
+      <div class="field-row">
+        <label for="lab_accreditation_body">Accreditation Body</label>
+        <input type="text" name="lab_accreditation_body" id="lab_accreditation_body"
+               tal:attributes="value python:view.current_setting('lab_accreditation_body') or ''" />
+      </div>
+      <div class="field-row">
+        <label for="lab_accreditation_number">Accreditation Number</label>
+        <input type="text" name="lab_accreditation_number" id="lab_accreditation_number"
+               tal:attributes="value python:view.current_setting('lab_accreditation_number') or ''" />
+      </div>
+      <div class="field-row">
+        <label for="lab_address">Laboratory Address</label>
+        <textarea name="lab_address" id="lab_address"
+                  tal:content="python:view.current_setting('lab_address') or ''"></textarea>
+        <p class="hint">Printed on calibration certificates.</p>
+      </div>
+    </div>
+
+    <!-- Email Notifications -->
+    <div class="section">
+      <h3>📧 Email Notifications</h3>
+      <div class="field-row">
+        <div class="checkbox-row">
+          <input type="checkbox" name="notify_client_on_certificate_issue"
+                 id="notify_cert" value="1"
+                 tal:attributes="checked python:view.current_setting('notify_client_on_certificate_issue')" />
+          <label for="notify_cert" style="display:inline;font-weight:normal">
+            Send client notification when a certificate is issued
+          </label>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="checkbox-row">
+          <input type="checkbox" name="notify_lab_manager_on_due_standards"
+                 id="notify_std" value="1"
+                 tal:attributes="checked python:view.current_setting('notify_lab_manager_on_due_standards')" />
+          <label for="notify_std" style="display:inline;font-weight:normal">
+            Send Lab Manager digest when reference standards are overdue
+          </label>
+        </div>
+      </div>
+      <div class="field-row">
+        <label for="cert_email_from">Notification From Address</label>
+        <input type="text" name="certificate_email_from" id="cert_email_from"
+               tal:attributes="value python:view.current_setting('certificate_email_from') or 'noreply@motabiq360.com'" />
+      </div>
+      <div class="field-row">
+        <label for="cert_email_subject">Certificate Email Subject</label>
+        <input type="text" name="certificate_email_subject" id="cert_email_subject"
+               tal:attributes="value python:view.current_setting('certificate_email_subject') or 'Your Calibration Certificate is Ready'" />
+        <p class="hint">Use <code>{cert_number}</code> as a placeholder.</p>
+      </div>
+    </div>
+
+    <!-- Certificate Defaults -->
+    <div class="section">
+      <h3>📄 Certificate Defaults</h3>
+      <div class="field-row">
+        <label for="default_k">Default Coverage Factor (k)</label>
+        <input type="text" name="default_coverage_factor_k" id="default_k"
+               style="width:120px"
+               tal:attributes="value python:view.current_setting('default_coverage_factor_k') or '2.0'" />
+        <p class="hint">k=2 → 95.45% confidence (normal distribution)</p>
+      </div>
+      <div class="field-row">
+        <label for="default_conf">Default Conformance Statement</label>
+        <textarea name="default_conformance_statement" id="default_conf"
+                  tal:content="python:view.current_setting('default_conformance_statement') or ''"></textarea>
+      </div>
+    </div>
+
+    <button type="submit" name="action" value="save" class="btn btn-primary">
+      💾 Save Settings
+    </button>
+  </form>
+
+  <script>
+    var qs = window.location.search;
+    if (qs.indexOf('saved=1') !== -1) {
+      document.getElementById('saved-msg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<object name="CalibrationCertificates" meta_type="Dexterity FTI"
+    xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+    i18n:domain="senaite.calibration">
+  <property name="title" i18n:translate="">Calibration Certificates</property>
+  <property name="description" i18n:translate="">Container for Calibration Certificates.</property>
+  <property name="factory">CalibrationCertificates</property>
+  <property name="immediate_view">listing_view</property>
+  <property name="global_allow">False</property>
+  <property name="filter_content_types">True</property>
+  <property name="allowed_content_types">
+    <element value="CalibrationCertificate" />
+  </property>
+  <property name="default_view">listing_view</property>
+  <property name="view_methods">
+    <element value="listing_view" />
+  </property>
+  <property name="add_permission">senaite.calibration.AddCalibrationCertificates</property>
+  <property name="klass">senaite.calibration.content.calibrationcertificates.CalibrationCertificates</property>
+  <property name="schema">senaite.calibration.content.calibrationcertificates.ICalibrationCertificatesSchema</property>
+  <property name="behaviors">
+    <element value="plone.app.dexterity.behaviors.metadata.IDublinCore" />
+  </property>
+</object>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      i18n:domain="senaite.calibration">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calibration Dashboard</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; }
+    .dashboard { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; }
+    .panel { border: 1px solid #ccc; border-radius: 6px; padding: 16px; }
+    .panel h3 { margin-top: 0; border-bottom: 2px solid #eee; padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+    th { background: #f0f0f0; }
+    th, td { border: 1px solid #ddd; padding: 4px 8px; }
+    .alert { color: #c00; font-weight: bold; }
+    .badge-draft { background: #eee; border-radius: 4px; padding: 2px 6px; }
+    .badge-inprog { background: #ffe0a0; border-radius: 4px; padding: 2px 6px; }
+  </style>
+</head>
+<body>
+  <h1>Calibration Dashboard</h1>
+
+  <div class="dashboard">
+
+    <!-- Open Orders -->
+    <div class="panel">
+      <h3>Open Calibration Orders</h3>
+      <table>
+        <tr><th>Order</th><th>Client</th><th>Status</th><th>Received</th></tr>
+        <tal:orders tal:repeat="brain python:view.get_open_orders()">
+          <tr>
+            <td><a tal:attributes="href brain/getURL" tal:content="brain/Title">—</a></td>
+            <td tal:content="brain/getClientName | string:—"></td>
+            <td>
+              <span tal:condition="python:brain.review_state=='draft'" class="badge-draft">Draft</span>
+              <span tal:condition="python:brain.review_state!='draft'" class="badge-inprog"
+                    tal:content="brain/review_state | string:—"></span>
+            </td>
+            <td tal:content="brain/created | python:brain.created.Date()"></td>
+          </tr>
+        </tal:orders>
+        <tr tal:condition="not:python:view.get_open_orders()">
+          <td colspan="4" style="color:#999;text-align:center">No open orders.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Instruments Due Soon -->
+    <div class="panel">
+      <h3>Instruments Due for Calibration (next 30 days)</h3>
+      <table>
+        <tr><th>Instrument</th><th>Client</th><th>Due Date</th></tr>
+        <tal:due tal:repeat="brain python:view.get_instruments_due_soon()">
+          <tr>
+            <td><a tal:attributes="href brain/getURL" tal:content="brain/Title">—</a></td>
+            <td tal:content="brain/getClientName | string:—"></td>
+            <td class="alert" tal:content="brain/getNextCalibrationDue | string:—"></td>
+          </tr>
+        </tal:due>
+        <tr tal:condition="not:python:view.get_instruments_due_soon()">
+          <td colspan="3" style="color:#999;text-align:center">No instruments due soon.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Reference Standards Overdue -->
+    <div class="panel">
+      <h3>Reference Standards Overdue for Calibration</h3>
+      <table>
+        <tr><th>Standard</th><th>Due Date</th></tr>
+        <tal:std tal:repeat="brain python:view.get_standards_due()">
+          <tr>
+            <td><a tal:attributes="href brain/getURL" tal:content="brain/Title">—</a></td>
+            <td class="alert" tal:content="brain/getCalibrationDueDate | string:—"></td>
+          </tr>
+        </tal:std>
+        <tr tal:condition="not:python:view.get_standards_due()">
+          <td colspan="2" style="color:#999;text-align:center">All standards are current.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Recent Certificates -->
+    <div class="panel">
+      <h3>Recently Issued Certificates</h3>
+      <table>
+        <tr><th>Certificate No.</th><th>Client</th><th>Result</th><th>Issued</th></tr>
+        <tal:certs tal:repeat="brain python:view.get_recent_certificates()">
+          <tr>
+            <td><a tal:attributes="href brain/getURL"
+                   tal:content="brain/getCertificateNumber | brain/Title | string:—">—</a></td>
+            <td tal:content="brain/getClientName | string:—"></td>
+            <td tal:content="brain/getOverallResult | string:—"></td>
+            <td tal:content="brain/created | python:brain.created.Date()"></td>
+          </tr>
+        </tal:certs>
+        <tr tal:condition="not:python:view.get_recent_certificates()">
+          <td colspan="4" style="color:#999;text-align:center">No certificates issued yet.</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+</body>
+</html>

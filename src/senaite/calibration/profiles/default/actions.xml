@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<object name="portal_actions" meta_type="Plone Actions Tool"
+    xmlns:i18n="http://xml.zope.org/namespaces/i18n">
+
+  <object name="portal_tabs" meta_type="CMF Action Category">
+
+    <!-- Calibration top-level navigation tab (hidden in Testing-only mode) -->
+    <object name="senaite_calibration_nav"
+        meta_type="CMF Action"
+        i18n:domain="senaite.calibration">
+      <property name="title" i18n:translate="">Calibration</property>
+      <property name="description" i18n:translate="">
+        ISO 17025 Calibration Management
+      </property>
+      <property name="url_expr">
+        string:${globals_view/navigationRootUrl}/calibration
+      </property>
+      <!-- Only show when lab_mode is 'calibration' or 'both' -->
+      <property name="available_expr">
+        python:member is not None and modules['senaite.calibration.settings'].is_calibration_lab()
+      </property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+
+  </object>
+
+  <object name="object" meta_type="CMF Action Category">
+
+    <!-- Print / PDF certificate action on CalibrationCertificate -->
+    <object name="print_calibration_certificate"
+        meta_type="CMF Action"
+        i18n:domain="senaite.calibration">
+      <property name="title" i18n:translate="">Print Certificate</property>
+      <property name="url_expr">
+        string:${object_url}/certificate_view
+      </property>
+      <property name="available_expr">
+        python:context.portal_type == 'CalibrationCertificate'
+      </property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+
+    <!-- Import Calibration Results (CSV upload) on CalibrationOrder -->
+    <object name="import_calibration_results"
+        meta_type="CMF Action"
+        i18n:domain="senaite.calibration">
+      <property name="title" i18n:translate="">Import Results (CSV)</property>
+      <property name="url_expr">
+        string:${object_url}/import_calibration_results
+      </property>
+      <property name="available_expr">
+        python:context.portal_type == 'CalibrationOrder'
+      </property>
+      <property name="permissions">
+        <element value="Modify portal content" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+
+    <!-- Calibration Settings shortcut (shown to managers) -->
+    <object name="calibration_settings_link"
+        meta_type="CMF Action"
+        i18n:domain="senaite.calibration">
+      <property name="title" i18n:translate="">Calibration Settings</property>
+      <property name="url_expr">
+        string:${globals_view/navigationRootUrl}/calibration-settings
+      </property>
+      <property name="available_expr">
+        python:member is not None and member.has_role('Manager')
+      </property>
+      <property name="permissions">
+        <element value="Manage portal" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+
+  </object>
+
+</object>

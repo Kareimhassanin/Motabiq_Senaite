@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<rolemap>
+  <permissions>
+    <permission name="senaite.calibration: Add Client Instrument"
+        acquire="0">
+      <role name="Manager" />
+      <role name="LabManager" />
+      <role name="LabClerk" />
+    </permission>
+    <permission name="senaite.calibration: Add Calibration Order"
+        acquire="0">
+      <role name="Manager" />
+      <role name="LabManager" />
+      <role name="LabClerk" />
+    </permission>
+    <permission name="senaite.calibration: Add Calibration Result"
+        acquire="0">
+      <role name="Manager" />
+      <role name="LabManager" />
+      <role name="Analyst" />
+    </permission>
+    <permission name="senaite.calibration: Add Calibration Certificate"
+        acquire="0">
+      <role name="Manager" />
+      <role name="LabManager" />
+    </permission>
+    <permission name="senaite.calibration: Add Measurement Standard"
+        acquire="0">
+      <role name="Manager" />
+      <role name="LabManager" />
+    </permission>
+    <permission name="senaite.calibration: View Calibration Certificate"
+        acquire="0">
+      <role name="Manager" />
+      <role name="LabManager" />
+      <role name="LabClerk" />
+      <role name="Analyst" />
+      <role name="Client" />
+    </permission>
+  </permissions>
+</rolemap>

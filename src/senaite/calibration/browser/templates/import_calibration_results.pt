@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      i18n:domain="senaite.calibration">
+<head>
+  <meta charset="UTF-8" />
+  <title>Import Calibration Results</title>
+  <style>
+    body{font-family:Arial,sans-serif;font-size:10pt}
+    .import-wrap{max-width:1000px;margin:20px auto;padding:20px}
+    h1{font-size:16pt;margin-bottom:4px}
+    .sub{color:#666;font-size:9pt;margin-bottom:20px}
+    .card{border:1px solid #ddd;border-radius:6px;padding:16px;margin-bottom:20px}
+    .card h3{margin-top:0;font-size:11pt;border-bottom:1px solid #eee;padding-bottom:6px}
+    label{display:block;font-weight:bold;margin-bottom:4px}
+    input[type=file]{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px}
+    .btn{display:inline-block;padding:8px 20px;border-radius:4px;cursor:pointer;font-size:10pt;border:none}
+    .btn-primary{background:#0066cc;color:#fff}
+    .btn-success{background:#007a00;color:#fff}
+    .btn-secondary{background:#888;color:#fff}
+    .errors{background:#ffe8e8;border:1px solid #c00;border-radius:4px;padding:10px;margin-bottom:16px}
+    .errors li{color:#c00;margin:2px 0}
+    .success{background:#e8ffe8;border:1px solid #080;border-radius:4px;padding:10px;margin-bottom:16px;color:#005500}
+    table{border-collapse:collapse;width:100%;font-size:8.5pt}
+    th{background:#eee;border:1px solid #ccc;padding:4px 6px;text-align:left;white-space:nowrap}
+    td{border:1px solid #ddd;padding:3px 6px}
+    .pass{color:#006400;font-weight:bold} .fail{color:#cc0000;font-weight:bold}
+    .tip{background:#f0f4ff;border-left:3px solid #06c;padding:8px 12px;font-size:8.5pt;margin-bottom:12px}
+    code{background:#f5f5f5;padding:1px 4px;border-radius:3px;font-size:8pt}
+    .dl-link{font-size:9pt;color:#06c}
+  </style>
+</head>
+<body>
+<div class="import-wrap">
+  <h1>Import Calibration Results</h1>
+  <p class="sub">Bulk-import measurement rows into this Calibration Order from a CSV file.</p>
+
+  <!-- Errors -->
+  <tal:errors tal:condition="view/has_errors">
+    <ul class="errors">
+      <li tal:repeat="err view/errors" tal:content="err"></li>
+    </ul>
+  </tal:errors>
+
+  <!-- Success -->
+  <tal:success tal:condition="python: view.imported_count > 0">
+    <div class="success">
+      ✔ Successfully imported <strong tal:content="view/imported_count"></strong>
+      CalibrationResult rows into this order.
+    </div>
+  </tal:success>
+
+  <!-- CSV format hint -->
+  <div class="tip">
+    <strong>Required CSV columns (row 1 must be the header):</strong><br/>
+    <code>nominal_value, unit, reference_reading, uut_reading</code><br/><br/>
+    <strong>Optional columns:</strong><br/>
+    <code>repeated_readings</code> (several readings separated by <code>;</code>),
+    <code>max_permissible_error, u_reference, coverage_factor_reference,
+    coverage_factor_k, remarks</code><br/><br/>
+    Uncertainty values (error, correction, u_c, U, pass/fail) are calculated automatically.<br/>
+    <a class="dl-link"
+       tal:attributes="href view/csv_template_url">⬇ Download blank CSV template</a>
+  </div>
+
+  <!-- Upload Form -->
+  <form method="POST" enctype="multipart/form-data"
+        tal:attributes="action request/URL">
+    <input type="hidden" name="_authenticator"
+           tal:attributes="value context/@@authenticator/token" />
+
+    <div class="card">
+      <h3>Upload CSV File</h3>
+      <label for="csv_file">Select file:</label>
+      <input type="file" name="csv_file" id="csv_file" accept=".csv,.txt" />
+    </div>
+
+    <button type="submit" name="action" value="preview" class="btn btn-primary">
+      Preview Rows
+    </button>
+
+    <!-- Preview table (shown after a successful preview parse) -->
+    <tal:preview tal:condition="python: view.preview_rows and not view.errors and view.imported_count == 0">
+      <div class="card" style="margin-top:20px">
+        <h3>Preview — <span tal:content="python:len(view.preview_rows)"></span> rows parsed</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nominal</th>
+              <th>Unit</th>
+              <th>Ref Reading</th>
+              <th>UUT Reading</th>
+              <th>Error</th>
+              <th>Correction</th>
+              <th>u_A</th>
+              <th>u_res</th>
+              <th>u_ref</th>
+              <th>u_c</th>
+              <th>U (k·u_c)</th>
+              <th>k</th>
+              <th>MPE</th>
+              <th>Result</th>
+              <th>En</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tal:row tal:repeat="row view/preview_rows">
+            <tr>
+              <td tal:content="repeat/row/number"></td>
+              <td tal:content="python:'%.4g' % row.get('nominal_value',0)"></td>
+              <td tal:content="row/unit | string:—"></td>
+              <td tal:content="python:'%.5g' % row.get('reference_reading',0)"></td>
+              <td tal:content="python:'%.5g' % row.get('uut_reading',0)"></td>
+              <td tal:content="python:'%.5g' % (row.get('error') or 0)"></td>
+              <td tal:content="python:'%.5g' % (row.get('correction') or 0)"></td>
+              <td tal:content="python:'%.4g' % (row.get('u_type_a') or 0)"></td>
+              <td tal:content="python:'%.4g' % (row.get('u_resolution') or 0)"></td>
+              <td tal:content="python:'%.4g' % (row.get('u_reference') or 0)"></td>
+              <td tal:content="python:'%.4g' % (row.get('u_combined') or 0)"></td>
+              <td tal:content="python:'%.4g' % (row.get('u_expanded') or 0)"></td>
+              <td tal:content="python:'%.1f' % (row.get('coverage_factor_k') or 2)"></td>
+              <td tal:content="python:'%.4g' % (row.get('max_permissible_error') or 0) if row.get('max_permissible_error') else '—'"></td>
+              <td>
+                <span class="pass"
+                      tal:condition="python:row.get('pass_fail')=='Pass'">PASS</span>
+                <span class="fail"
+                      tal:condition="python:row.get('pass_fail')=='Fail'">FAIL</span>
+                <span tal:condition="python:row.get('pass_fail') not in ('Pass','Fail')"
+                      tal:content="row/pass_fail | string:—"></span>
+              </td>
+              <td tal:content="python:'%.3f' % row['en_number'] if row.get('en_number') is not None else '—'"></td>
+              <td tal:content="row/remarks | string:"></td>
+            </tr>
+            </tal:row>
+          </tbody>
+        </table>
+
+        <div style="margin-top:14px">
+          <button type="submit" name="action" value="import"
+                  class="btn btn-success"
+                  onclick="return confirm('Import these rows into the Calibration Order?')">
+            ✔ Confirm Import
+          </button>
+          &nbsp;
+          <a tal:attributes="href context/absolute_url" class="btn btn-secondary"
+             style="text-decoration:none">✕ Cancel</a>
+        </div>
+      </div>
+    </tal:preview>
+  </form>
+</div>
+</body>
+</html>

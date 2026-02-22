@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<object name="portal_workflow" meta_type="Plone Workflow Tool">
+  <bindings>
+    <type type_id="CalibrationOrder">
+      <bound-workflow workflow_id="calibration_order_workflow" />
+    </type>
+    <type type_id="ClientInstrument">
+      <bound-workflow workflow_id="client_instrument_workflow" />
+    </type>
+    <type type_id="CalibrationCertificate">
+      <bound-workflow workflow_id="calibration_certificate_workflow" />
+    </type>
+    <type type_id="MeasurementStandard">
+      <bound-workflow workflow_id="simple_publication_workflow" />
+    </type>
+  </bindings>
+</object>

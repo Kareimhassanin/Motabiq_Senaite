@@ -1,0 +1,60 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:browser="http://namespaces.zope.org/browser"
+    i18n_domain="senaite.calibration">
+
+  <!-- Static resources directory (CSS, logo, etc.) -->
+  <browser:resourceDirectory
+      name="senaite.calibration.static"
+      directory="static"
+      />
+
+  <!-- Calibration Workspace / Dashboard -->
+  <browser:page
+      name="calibration_workspace"
+      for="*"
+      class=".views.CalibrationWorkspaceView"
+      permission="zope2.View"
+      />
+
+  <!-- Calibration Certificate print / display view -->
+  <browser:page
+      name="certificate_view"
+      for="senaite.calibration.interfaces.ICalibrationCertificate"
+      class=".views.CalibrationCertificateView"
+      permission="zope2.View"
+      />
+
+  <!-- CSV batch import (on CalibrationOrder) -->
+  <browser:page
+      name="import_calibration_results"
+      for="senaite.calibration.interfaces.ICalibrationOrder"
+      class=".import_view.ImportCalibrationResultsView"
+      permission="zope2.View"
+      />
+
+  <!-- CSV template download (blank template) -->
+  <browser:page
+      name="calibration_csv_template"
+      for="senaite.calibration.interfaces.ICalibrationOrder"
+      class=".utils_views.CSVTemplateDownloadView"
+      permission="zope2.View"
+      />
+
+  <!-- Calibration Settings control panel -->
+  <browser:page
+      name="calibration-settings"
+      for="*"
+      class=".controlpanel.CalibrationSettingsView"
+      permission="cmf.ManagePortal"
+      />
+
+  <!-- Motabiq 360 logo viewlet -->
+  <browser:page
+      name="motabiq360_logo"
+      for="*"
+      class=".branding.LogoViewlet"
+      permission="zope2.View"
+      />
+
+</configure>

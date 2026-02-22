@@ -1,0 +1,257 @@
+<?xml version="1.0"?>
+<dc-workflow
+    workflow_id="calibration_order_workflow"
+    title="Calibration Order Workflow"
+    description="Workflow for ISO 17025 Calibration Orders: draft → in_progress → under_review → approved → issued"
+    state_variable="review_state"
+    initial_state="draft">
+
+  <!--
+       States
+  -->
+  <state state_id="draft" title="Draft">
+    <description>Initial state. Order is being created.</description>
+    <exit-transition transition_id="submit_for_calibration" />
+    <permission-map name="Access contents information" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>Owner</permission-role>
+    </permission-map>
+    <permission-map name="Modify portal content" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>Owner</permission-role>
+    </permission-map>
+    <permission-map name="View" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>Owner</permission-role>
+      <permission-role>LabClerk</permission-role>
+    </permission-map>
+  </state>
+
+  <state state_id="in_progress" title="In Progress">
+    <description>Calibration measurements are being performed by technician.</description>
+    <exit-transition transition_id="submit_for_review" />
+    <exit-transition transition_id="retract_to_draft" />
+    <permission-map name="Access contents information" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>Analyst</permission-role>
+    </permission-map>
+    <permission-map name="Modify portal content" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>Analyst</permission-role>
+    </permission-map>
+    <permission-map name="View" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>LabClerk</permission-role>
+      <permission-role>Analyst</permission-role>
+    </permission-map>
+  </state>
+
+  <state state_id="under_review" title="Under Review">
+    <description>Results submitted; awaiting technical review by Lab Manager.</description>
+    <exit-transition transition_id="approve" />
+    <exit-transition transition_id="reject_to_in_progress" />
+    <permission-map name="Access contents information" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+    </permission-map>
+    <permission-map name="Modify portal content" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+    </permission-map>
+    <permission-map name="View" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>LabClerk</permission-role>
+      <permission-role>Analyst</permission-role>
+    </permission-map>
+  </state>
+
+  <state state_id="approved" title="Approved">
+    <description>Approved by Lab Manager. Ready for certificate issue.</description>
+    <exit-transition transition_id="issue_certificate" />
+    <permission-map name="Access contents information" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+    </permission-map>
+    <permission-map name="Modify portal content" acquired="False">
+      <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map name="View" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>LabClerk</permission-role>
+      <permission-role>Analyst</permission-role>
+      <permission-role>Client</permission-role>
+    </permission-map>
+  </state>
+
+  <state state_id="issued" title="Issued">
+    <description>Certificate has been issued. Order is closed.</description>
+    <permission-map name="Access contents information" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>LabClerk</permission-role>
+      <permission-role>Analyst</permission-role>
+      <permission-role>Client</permission-role>
+    </permission-map>
+    <permission-map name="Modify portal content" acquired="False">
+      <permission-role>Manager</permission-role>
+    </permission-map>
+    <permission-map name="View" acquired="False">
+      <permission-role>Manager</permission-role>
+      <permission-role>LabManager</permission-role>
+      <permission-role>LabClerk</permission-role>
+      <permission-role>Analyst</permission-role>
+      <permission-role>Client</permission-role>
+    </permission-map>
+  </state>
+
+  <!--
+       Transitions
+  -->
+  <transition transition_id="submit_for_calibration"
+      title="Start Calibration"
+      new_state="in_progress"
+      trigger="USER"
+      before_script=""
+      after_script="">
+    <description>Move order to In Progress - calibration has started.</description>
+    <action url="${content_url}/content_status_modify?workflow_action=submit_for_calibration"
+        category="workflow"
+        icon="">Start Calibration</action>
+    <guard>
+      <guard-role>Manager</guard-role>
+      <guard-role>LabManager</guard-role>
+      <guard-role>Analyst</guard-role>
+    </guard>
+  </transition>
+
+  <transition transition_id="retract_to_draft"
+      title="Retract to Draft"
+      new_state="draft"
+      trigger="USER"
+      before_script=""
+      after_script="">
+    <description>Return to draft state for editing.</description>
+    <action url="${content_url}/content_status_modify?workflow_action=retract_to_draft"
+        category="workflow"
+        icon="">Retract to Draft</action>
+    <guard>
+      <guard-role>Manager</guard-role>
+      <guard-role>LabManager</guard-role>
+    </guard>
+  </transition>
+
+  <transition transition_id="submit_for_review"
+      title="Submit for Review"
+      new_state="under_review"
+      trigger="USER"
+      before_script=""
+      after_script="">
+    <description>Submit calibration results for technical review.</description>
+    <action url="${content_url}/content_status_modify?workflow_action=submit_for_review"
+        category="workflow"
+        icon="">Submit for Review</action>
+    <guard>
+      <guard-role>Manager</guard-role>
+      <guard-role>LabManager</guard-role>
+      <guard-role>Analyst</guard-role>
+    </guard>
+  </transition>
+
+  <transition transition_id="reject_to_in_progress"
+      title="Reject – Return for Rework"
+      new_state="in_progress"
+      trigger="USER"
+      before_script=""
+      after_script="">
+    <description>Reject results and send back to technician for rework.</description>
+    <action url="${content_url}/content_status_modify?workflow_action=reject_to_in_progress"
+        category="workflow"
+        icon="">Reject – Return for Rework</action>
+    <guard>
+      <guard-role>Manager</guard-role>
+      <guard-role>LabManager</guard-role>
+    </guard>
+  </transition>
+
+  <transition transition_id="approve"
+      title="Approve"
+      new_state="approved"
+      trigger="USER"
+      before_script=""
+      after_script="">
+    <description>Approve calibration results. Ready for certificate issue.</description>
+    <action url="${content_url}/content_status_modify?workflow_action=approve"
+        category="workflow"
+        icon="">Approve</action>
+    <guard>
+      <guard-role>Manager</guard-role>
+      <guard-role>LabManager</guard-role>
+    </guard>
+  </transition>
+
+  <transition transition_id="issue_certificate"
+      title="Issue Certificate"
+      new_state="issued"
+      trigger="USER"
+      before_script=""
+      after_script="senaite.calibration.workflow.scripts.after_issue_certificate">
+    <description>Issue the calibration certificate. This will create a CalibrationCertificate and update the instrument's next calibration due date.</description>
+    <action url="${content_url}/content_status_modify?workflow_action=issue_certificate"
+        category="workflow"
+        icon="">Issue Certificate</action>
+    <guard>
+      <guard-role>Manager</guard-role>
+      <guard-role>LabManager</guard-role>
+    </guard>
+  </transition>
+
+  <!--
+       Variable definitions
+  -->
+  <variable variable_id="action" for_catalog="False" for_status="True" update_always="True">
+    <description>The last workflow action performed.</description>
+    <default>
+      <expression>transition/getId|nothing</expression>
+    </default>
+    <guard />
+  </variable>
+  <variable variable_id="actor" for_catalog="False" for_status="True" update_always="True">
+    <description>The user who performed the last workflow action.</description>
+    <default>
+      <expression>user/getId</expression>
+    </default>
+    <guard />
+  </variable>
+  <variable variable_id="comments" for_catalog="False" for_status="True" update_always="True">
+    <description>Comments about the last workflow action performed.</description>
+    <default>
+      <expression>python:state_change.kwargs.get('comment', '')</expression>
+    </default>
+    <guard />
+  </variable>
+  <variable variable_id="review_history" for_catalog="False" for_status="False" update_always="False">
+    <description>Provides access to workflow history.</description>
+    <default>
+      <expression>state_change/getHistory</expression>
+    </default>
+    <guard>
+      <guard-permission>Request review</guard-permission>
+    </guard>
+  </variable>
+  <variable variable_id="time" for_catalog="False" for_status="True" update_always="True">
+    <description>When the previous transition was executed.</description>
+    <default>
+      <expression>state_change/getDateTime</expression>
+    </default>
+    <guard />
+  </variable>
+
+</dc-workflow>

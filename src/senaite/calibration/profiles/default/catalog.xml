@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!--
+  Custom catalog indexes for senaite.calibration.
+  These extend the existing catalog(s) used by senaite.core with
+  calibration-specific indexes.
+-->
+<object name="portal_catalog" meta_type="Plone Catalog Tool">
+
+  <!-- ── Calibration Order indexes ─────────────────────────────────────── -->
+  <index name="getCalibrationOrderStatus" meta_type="FieldIndex">
+    <indexed_attr value="review_state" />
+  </index>
+
+  <!-- ── Client Instrument indexes ─────────────────────────────────────── -->
+  <index name="getClientName" meta_type="FieldIndex">
+    <indexed_attr value="client_name" />
+  </index>
+
+  <index name="getInstrumentType" meta_type="FieldIndex">
+    <indexed_attr value="instrument_type" />
+  </index>
+
+  <index name="getNextCalibrationDue" meta_type="DateIndex">
+    <indexed_attr value="next_calibration_due" />
+  </index>
+
+  <!-- ── Certificate indexes ────────────────────────────────────────────── -->
+  <index name="getCertificateNumber" meta_type="FieldIndex">
+    <indexed_attr value="certificate_number" />
+  </index>
+
+  <index name="getOverallResult" meta_type="FieldIndex">
+    <indexed_attr value="overall_result" />
+  </index>
+
+  <!-- ── Measurement Standard indexes ──────────────────────────────────── -->
+  <index name="getCalibrationDueDate" meta_type="DateIndex">
+    <indexed_attr value="calibration_due_date" />
+  </index>
+
+  <index name="getStandardId" meta_type="FieldIndex">
+    <indexed_attr value="standard_id" />
+  </index>
+
+  <!-- ── Columns (metadata) ─────────────────────────────────────────────── -->
+  <column value="client_name" />
+  <column value="instrument_type" />
+  <column value="next_calibration_due" />
+  <column value="calibration_due_date" />
+  <column value="certificate_number" />
+  <column value="overall_result" />
+  <column value="review_state" />
+  <column value="standard_id" />
+
+</object>

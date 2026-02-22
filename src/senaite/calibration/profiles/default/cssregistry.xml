@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<object name="portal_css" meta_type="Stylesheet Registry">
+
+  <!-- Motabiq 360 branding stylesheet -->
+  <stylesheet
+      id="++resource++senaite.calibration.static/motabiq360.css"
+      applyPrefix=""
+      authenticated="False"
+      cacheable="True"
+      compression="safe"
+      conditionalcomment=""
+      cookable="True"
+      enabled="True"
+      expression=""
+      media="all"
+      rel="stylesheet"
+      rendering="link"
+      title=""
+      />
+
+</object>

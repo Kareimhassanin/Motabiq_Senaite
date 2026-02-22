@@ -1,0 +1,14 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:tal="http://xml.zope.org/namespaces/tal">
+<body>
+<a tal:attributes="href context/portal_url"
+   style="display:inline-flex;align-items:center;gap:10px;text-decoration:none">
+  <img tal:attributes="src view/logo_url"
+       alt="Motabiq 360"
+       style="height:48px;width:auto;vertical-align:middle" />
+  <span style="font-size:18pt;font-weight:bold;color:#003a8c;letter-spacing:-0.5px">
+    <span tal:replace="view/portal_title">Motabiq 360 Senaite</span>
+  </span>
+</a>
+</body>
+</html>

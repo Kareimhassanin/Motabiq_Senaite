@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<registry xmlns:field="http://namespaces.plone.org/supermodel/field">
+
+  <!-- Lab Mode and branding -->
+  <record name="senaite.calibration.lab_mode">
+    <field type="plone.registry.field.Choice">
+      <title>Laboratory Mode</title>
+      <values>
+        <element>testing</element>
+        <element>calibration</element>
+        <element>both</element>
+      </values>
+    </field>
+    <value>both</value>
+  </record>
+
+  <record name="senaite.calibration.lab_name">
+    <field type="plone.registry.field.TextLine">
+      <title>Laboratory Name</title>
+    </field>
+    <value>Motabiq 360 Senaite</value>
+  </record>
+
+  <record name="senaite.calibration.lab_accreditation_body">
+    <field type="plone.registry.field.TextLine">
+      <title>Accreditation Body</title>
+    </field>
+    <value></value>
+  </record>
+
+  <record name="senaite.calibration.lab_accreditation_number">
+    <field type="plone.registry.field.TextLine">
+      <title>Accreditation Number</title>
+    </field>
+    <value></value>
+  </record>
+
+  <record name="senaite.calibration.lab_address">
+    <field type="plone.registry.field.Text">
+      <title>Laboratory Address</title>
+    </field>
+    <value></value>
+  </record>
+
+  <!-- Email notifications -->
+  <record name="senaite.calibration.notify_client_on_certificate_issue">
+    <field type="plone.registry.field.Bool">
+      <title>Notify Client on Certificate Issue</title>
+    </field>
+    <value>True</value>
+  </record>
+
+  <record name="senaite.calibration.notify_lab_manager_on_due_standards">
+    <field type="plone.registry.field.Bool">
+      <title>Notify Lab Manager on Overdue Reference Standards</title>
+    </field>
+    <value>True</value>
+  </record>
+
+  <record name="senaite.calibration.certificate_email_from">
+    <field type="plone.registry.field.TextLine">
+      <title>Notification From Address</title>
+    </field>
+    <value>noreply@motabiq360.com</value>
+  </record>
+
+  <record name="senaite.calibration.certificate_email_subject">
+    <field type="plone.registry.field.TextLine">
+      <title>Certificate Email Subject</title>
+    </field>
+    <value>Your Calibration Certificate is Ready – {cert_number}</value>
+  </record>
+
+  <!-- Certificate defaults -->
+  <record name="senaite.calibration.default_coverage_factor_k">
+    <field type="plone.registry.field.Float">
+      <title>Default Coverage Factor k</title>
+    </field>
+    <value>2.0</value>
+  </record>
+
+  <record name="senaite.calibration.default_conformance_statement">
+    <field type="plone.registry.field.Text">
+      <title>Default Conformance Statement</title>
+    </field>
+    <value>The results reported in this certificate relate only to the item(s) tested. Conformance has been determined using the Simple Acceptance decision rule (ILAC-G8:09/2019) where the expanded uncertainty of measurement is taken into account.</value>
+  </record>
+
+</registry>

@@ -1,0 +1,49 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    i18n_domain="senaite.calibration">
+
+  <!-- ── Phase 1 Subscribers ─────────────────────────────────────────── -->
+
+  <!-- Auto-calculate uncertainty budget on CalibrationResult save -->
+  <subscriber
+      for="senaite.calibration.interfaces.ICalibrationResult
+           zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+      handler=".subscribers.on_calibration_result_modified"
+      />
+
+  <subscriber
+      for="senaite.calibration.interfaces.ICalibrationResult
+           zope.lifecycleevent.interfaces.IObjectAddedEvent"
+      handler=".subscribers.on_calibration_result_modified"
+      />
+
+  <!-- Sync standard_uncertainty on MeasurementStandard save -->
+  <subscriber
+      for="senaite.calibration.interfaces.IMeasurementStandard
+           zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+      handler=".subscribers.on_measurement_standard_modified"
+      />
+
+  <subscriber
+      for="senaite.calibration.interfaces.IMeasurementStandard
+           zope.lifecycleevent.interfaces.IObjectAddedEvent"
+      handler=".subscribers.on_measurement_standard_modified"
+      />
+
+  <!-- ── Phase 2 Subscribers ─────────────────────────────────────────── -->
+
+  <!-- Auto-create certificate + email notification when CalibrationOrder is issued -->
+  <subscriber
+      for="senaite.calibration.interfaces.ICalibrationOrder
+           Products.CMFCore.interfaces.IActionSucceededEvent"
+      handler=".subscribers.on_order_issued"
+      />
+
+  <!-- Send client email when CalibrationCertificate is issued -->
+  <subscriber
+      for="senaite.calibration.interfaces.ICalibrationCertificate
+           Products.CMFCore.interfaces.IActionSucceededEvent"
+      handler=".subscribers.on_certificate_workflow_transition"
+      />
+
+</configure>

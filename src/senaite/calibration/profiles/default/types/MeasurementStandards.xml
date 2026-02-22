@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<object name="MeasurementStandards" meta_type="Dexterity FTI"
+    xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+    i18n:domain="senaite.calibration">
+  <property name="title" i18n:translate="">Measurement Standards</property>
+  <property name="description" i18n:translate="">Container for Measurement Standards.</property>
+  <property name="factory">MeasurementStandards</property>
+  <property name="immediate_view">listing_view</property>
+  <property name="global_allow">False</property>
+  <property name="filter_content_types">True</property>
+  <property name="allowed_content_types">
+    <element value="MeasurementStandard" />
+  </property>
+  <property name="default_view">listing_view</property>
+  <property name="view_methods">
+    <element value="listing_view" />
+  </property>
+  <property name="add_permission">senaite.calibration.AddMeasurementStandards</property>
+  <property name="klass">senaite.calibration.content.measurementstandards.MeasurementStandards</property>
+  <property name="schema">senaite.calibration.content.measurementstandards.IMeasurementStandardsSchema</property>
+  <property name="behaviors">
+    <element value="plone.app.dexterity.behaviors.metadata.IDublinCore" />
+  </property>
+</object>
