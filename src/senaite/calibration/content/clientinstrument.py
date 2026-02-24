@@ -9,7 +9,7 @@ from Products.CMFCore import permissions
 from plone.autoform import directives
 from plone.dexterity.content import Item
 from plone.supermodel import model
-from senaite.calibration import _
+from senaite.calibration import senaiteMessageFactory as _
 from senaite.calibration.interfaces import IClientInstrument
 from zope import schema
 from zope.interface import implementer
@@ -29,6 +29,8 @@ INSTRUMENT_TYPES = [
     (u"time_frequency", u"Time / Frequency"),
     (u"other", u"Other"),
 ]
+
+INSTRUMENT_TYPE_KEYS = [v for v, label in INSTRUMENT_TYPES]
 
 
 class IClientInstrumentSchema(model.Schema):
@@ -99,7 +101,7 @@ class IClientInstrumentSchema(model.Schema):
     instrument_type = schema.Choice(
         title=_(u"Instrument Type / Measurand"),
         description=_(u"Select the physical quantity being measured."),
-        values=[v for v, _ in INSTRUMENT_TYPES],
+        values=INSTRUMENT_TYPE_KEYS,
         required=True,
     )
 

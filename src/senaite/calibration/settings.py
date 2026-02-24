@@ -9,7 +9,7 @@ from plone.app.registry.browser.controlpanel import ControlPanelFormWrapper
 from plone.app.registry.browser.controlpanel import RegistryEditForm
 from plone.autoform import directives
 from plone.supermodel import model
-from senaite.calibration import _
+from senaite.calibration import senaiteMessageFactory as _
 from zope import schema
 from zope.interface import Interface
 

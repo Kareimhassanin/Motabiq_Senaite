@@ -4,7 +4,7 @@
 #
 from plone.dexterity.content import Container
 from plone.supermodel import model
-from senaite.calibration import _
+from senaite.calibration import senaiteMessageFactory as _
 from senaite.calibration.interfaces import IClientInstruments
 from zope.interface import implementer
 

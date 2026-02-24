@@ -11,7 +11,50 @@
       initialize=".initialize"
       />
 
-  <!-- Sub-package configurations -->
+  <!-- ======================== Permission declarations ======================== -->
+  <!-- These must be registered before the GenericSetup profile is applied -->
+
+  <permission
+      id="senaite.calibration.AddClientInstrument"
+      title="senaite.calibration: Add Client Instrument" />
+
+  <permission
+      id="senaite.calibration.AddClientInstruments"
+      title="senaite.calibration: Add Client Instruments" />
+
+  <permission
+      id="senaite.calibration.AddCalibrationOrder"
+      title="senaite.calibration: Add Calibration Order" />
+
+  <permission
+      id="senaite.calibration.AddCalibrationOrders"
+      title="senaite.calibration: Add Calibration Orders" />
+
+  <permission
+      id="senaite.calibration.AddCalibrationResult"
+      title="senaite.calibration: Add Calibration Result" />
+
+  <permission
+      id="senaite.calibration.AddCalibrationCertificate"
+      title="senaite.calibration: Add Calibration Certificate" />
+
+  <permission
+      id="senaite.calibration.AddCalibrationCertificates"
+      title="senaite.calibration: Add Calibration Certificates" />
+
+  <permission
+      id="senaite.calibration.AddMeasurementStandard"
+      title="senaite.calibration: Add Measurement Standard" />
+
+  <permission
+      id="senaite.calibration.AddMeasurementStandards"
+      title="senaite.calibration: Add Measurement Standards" />
+
+  <permission
+      id="senaite.calibration.ViewCalibrationCertificate"
+      title="senaite.calibration: View Calibration Certificate" />
+
+  <!-- ======================== Sub-package configurations ======================== -->
   <include package=".content" />
   <include package=".browser" />
   <include package=".subscribers" />
@@ -25,12 +68,6 @@
       directory="profiles/default"
       for="Products.CMFPlone.interfaces.IPloneSiteRoot"
       provides="Products.GenericSetup.interfaces.EXTENSION"
-      />
-
-  <!-- Browser layer for the ISenaiteCalibrationLayer -->
-  <adapter
-      factory="plone.browserlayer.utils.LayerLookup"
-      name="senaite.calibration"
       />
 
 </configure>

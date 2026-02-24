@@ -7,7 +7,7 @@
 #
 import logging
 
-from senaite.calibration import _
+from senaite.calibration import senaiteMessageFactory as _
 from senaite.calibration.settings import get_setting
 
 logger = logging.getLogger("senaite.calibration")

@@ -21,7 +21,7 @@ from Products.Five.browser import BrowserView
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 from plone.protect import CheckAuthenticator
 
-from senaite.calibration import _
+from senaite.calibration import senaiteMessageFactory as _
 from senaite.calibration.calculations import compute_uncertainty_budget
 
 logger = logging.getLogger("senaite.calibration")

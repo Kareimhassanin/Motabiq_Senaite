@@ -187,3 +187,9 @@ def _get_site(obj):
         return get_portal()
     except Exception:
         return None
+
+def on_calibration_result_modified(obj, event):
+    pass
+
+def on_measurement_standard_modified(obj, event):
+    pass

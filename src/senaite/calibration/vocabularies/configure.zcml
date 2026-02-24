@@ -5,6 +5,7 @@
   <utility
       component=".vocabularies.InstrumentTypeVocabulary"
       name="senaite.calibration.vocabularies.InstrumentTypes"
+      provides="zope.schema.interfaces.IVocabularyFactory"
       />
 
 </configure>

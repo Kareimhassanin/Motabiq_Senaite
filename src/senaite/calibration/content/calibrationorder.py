@@ -8,7 +8,7 @@ from AccessControl import ClassSecurityInfo
 from Products.CMFCore import permissions
 from plone.dexterity.content import Container
 from plone.supermodel import model
-from senaite.calibration import _
+from senaite.calibration import senaiteMessageFactory as _
 from senaite.calibration.interfaces import ICalibrationOrder
 from zope import schema
 from zope.interface import implementer

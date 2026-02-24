@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
 <rolemap>
   <permissions>
+    <!-- Item permissions -->
     <permission name="senaite.calibration: Add Client Instrument"
         acquire="0">
       <role name="Manager" />
@@ -36,6 +37,27 @@
       <role name="LabClerk" />
       <role name="Analyst" />
       <role name="Client" />
+    </permission>
+    <!-- Container permissions -->
+    <permission name="senaite.calibration: Add Client Instruments"
+        acquire="0">
+      <role name="Manager" />
+      <role name="LabManager" />
+    </permission>
+    <permission name="senaite.calibration: Add Calibration Orders"
+        acquire="0">
+      <role name="Manager" />
+      <role name="LabManager" />
+    </permission>
+    <permission name="senaite.calibration: Add Calibration Certificates"
+        acquire="0">
+      <role name="Manager" />
+      <role name="LabManager" />
+    </permission>
+    <permission name="senaite.calibration: Add Measurement Standards"
+        acquire="0">
+      <role name="Manager" />
+      <role name="LabManager" />
     </permission>
   </permissions>
 </rolemap>
